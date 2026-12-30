@@ -14,18 +14,22 @@ jobs:
     steps:
       - name: Check out
         uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate repository
+        run: node scripts/validate_repo.mjs
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-      - name: Validate and stage site
+      - name: Stage site
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m json.tool packs.json > /dev/null
-          python3 -m json.tool schemas/map_manifest.example.json > /dev/null
-          python3 -m json.tool schemas/aircraft_manifest.example.json > /dev/null
-          mkdir -p _site/schemas
+          mkdir -p _site
           cp index.html packs.json README.md LICENSE _site/
-          cp schemas/*.json _site/schemas/
+          cp -R schemas starter-kit scripts _site/
+          if [ -d manifests ]; then cp -R manifests _site/; fi
+          test -f _site/starter-kit/index.html
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
         with:

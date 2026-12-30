@@ -1,40 +1,44 @@
 # FunnyBuild Flight Simulation Hub
 
-가상 경관과 민간 항공기 팩을 위한 한국어 중심의 오픈소스·비상업 지향 커뮤니티 포털 MVP입니다.
+가상 경관과 민간 항공기 시각 에셋을 위한 한국어 중심 오픈소스·비상업 지향 커뮤니티 포털입니다. 광고와 외부 추적 스크립트를 사용하지 않습니다.
 
-> **현재 예시 데이터만 제공됩니다.** 다운로드 가능한 맵, 항공기, 바이너리 및 실제 운용 자료는 포함하지 않습니다.
+> **예시/가상 데이터만 제공됩니다.** 다운로드 가능한 실제 에셋, 운용 자료, 로컬 게임 소스와 인증키는 포함하지 않습니다.
 
-## 기능
+## 개발 도구
 
-- 지도 및 항공기 예시 항목의 유형 필터와 텍스트 검색
-- JSON 매니페스트 예시 및 출처·라이선스·호환성 필드
-- 반응형 정적 UI, 외부 분석·추적 스크립트 없음
-- GitHub Actions 기반 Pages 배포
+- 맵·항공기 카탈로그와 유형별 메타데이터 배지
+- 도시 상세도 JSON 생성기
+- 파트별 AI 프롬프트와 [스타터 킷](starter-kit/README.md)
+- 표준 JSON Schema 및 로컬·CI 공통 검증
+
+프로젝트 루트에서 Node.js 22 이상 권장:
+
+```sh
+node scripts/validate_repo.mjs
+python -m http.server 8000
+```
+
+브라우저에서 http://localhost:8000/ 을 열어 확인합니다. 별도 npm 설치는 없습니다.
 
 ## 파일
 
-- `index.html`: 포털 UI
-- `packs.json`: 버전이 있는 예시 카탈로그
-- `schemas/map_manifest.example.json`: 지도 매니페스트 인스턴스 예시
-- `schemas/aircraft_manifest.example.json`: 민간 항공기 매니페스트 인스턴스 예시
-- `.github/workflows/deploy.yml`: 공식 GitHub Pages Actions로 배포
-- `LICENSE`: 포털 소스 및 예시 메타데이터 MIT 라이선스
+- `index.html`, `packs.json`: 정적 포털과 카탈로그
+- `starter-kit/`: 가이드, 생성기 샘플, 맵/항공기 템플릿
+- `schemas/*.schema.json`: JSON Schema 정의
+- `schemas/*.example.json`: 기존 MVP 호환 예시 (스키마 v1; 신규 등록은 v2 템플릿)
+- `scripts/validate_repo.mjs`: 공통 검증
+- `.github/workflows/validate.yml`: PR/푸시 검증
+- `.github/workflows/deploy.yml`: 검증 후 GitHub Pages 배포
+- `.github/pull_request_template.md`: 기여 체크리스트
 
-매니페스트 파일들은 완전한 JSON Schema 정의가 아니라 작성용 예시입니다.
+## 데이터 및 배포 정책
 
-## 개발·배포
+L0/L1 코어, 게임 원본, 대용량 바이너리를 변경하거나 커밋하지 않습니다. 미배포 팩(`wip`)은 placeholder 체크섬/미러가 있으며 다운로드할 수 없습니다. 배포 완료(`ready`) 팩은 실제 체크섬·미러와 개별 매니페스트의 ID/버전/유형이 일치해야 합니다. 개별 파일의 재배포 권한과 SHA-256 실측은 기여자가 별도 증명합니다.
 
-로컬 미리보기: 프로젝트 루트에서 `python -m http.server 8000` 실행 후 `http://localhost:8000/` 접속. 브라우저가 JSON을 불러올 수 있도록 로컬 HTTP 서버에서 확인합니다.
+기준선 식별자와 로컬 참조는 [스타터 킷 가이드](starter-kit/README.md)에 기록되어 있으며 게임의 성능·정합을 포털에서 검증하지 않습니다.
 
-저장소의 기본 브랜치를 `main`으로 두고 Settings → Pages → Source를 GitHub Actions로 설정합니다. `main`에 push하거나 Actions → Deploy static portal to GitHub Pages에서 수동 실행하여 배포할 수 있습니다. Pages URL은 배포 단계의 환경 출력에서 확인합니다.
+Settings → Pages → Source를 GitHub Actions로 설정하고 main 브랜치에 변경을 반영하거나 deploy workflow를 수동 실행합니다. validate workflow와 deploy workflow의 검증 단계는 동일 스크립트를 사용합니다. PR 병합 차단을 원하면 저장소 보호 규칙에서 Validate 작업을 필수 상태 검사로 별도 지정합니다.
 
-GitHub 공식 문서: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
+## 라이선스
 
-## 기여·라이선스
-
-카탈로그 추가 시 `packs.json`에 고유 ID, 제목, 유형, 버전, 설명, 상태, 매니페스트 참조, 파일 라이선스와 출처를 기록하고 Pull Request로 검토를 요청합니다. 파일이 실제로 배포되기 전까지 다운로드는 비워 둡니다. 실제 제3자 에셋은 별도의 라이선스와 배포 권한 검증이 필요합니다.
-
-프로젝트 운영 목표는 비상업 커뮤니티이지만 소프트웨어의 MIT 라이선스는 상업적 이용을 금지하지 않습니다. 포털 코드와 이 저장소의 자체 예시 메타데이터에 MIT 라이선스를 적용합니다. 외부 에셋은 각자의 라이선스를 따르며, 이 MVP는 외부 에셋의 라이선스나 재배포 권한을 부여하지 않습니다. `NOASSERTION`은 라이선스를 확정하지 않았다는 뜻입니다.
-
-포털에는 계정, 비밀키, 토큰 또는 비공개 프로젝트 자료를 커밋하지 않습니다.
-
+포털 코드와 자체 예시 메타데이터에 MIT를 적용합니다. 프로젝트 목표는 비상업 지향이나 MIT 자체가 상업적 이용을 금지하지 않습니다. 에셋은 각각의 라이선스 및 재배포 권한에 따릅니다. `NOASSERTION`은 확정되지 않은 라이선스이며 배포 승인으로 해석하지 않습니다.

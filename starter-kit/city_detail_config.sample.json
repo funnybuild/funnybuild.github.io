@@ -1,0 +1,15 @@
+{
+  "preset": "balanced",
+  "includeLandmarks": true,
+  "cities": {
+    "가상도시 A": {
+      "detail": "medium"
+    },
+    "가상도시 B": {
+      "detail": "low"
+    },
+    "가상도시 C": {
+      "detail": "off"
+    }
+  }
+}

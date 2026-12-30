@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "id": "example-fictional-aircraft",
+  "type": "aircraft",
+  "title": "가상 민간 정적 항공기 예시",
+  "description": "예시/가상 데이터. 실제 에셋, 좌표 또는 실행 가능한 기능은 포함되지 않습니다.",
+  "version": "0.1.0-example",
+  "status": "wip",
+  "sizeMB": 0,
+  "sha256": "REPLACE_WITH_CHECKSUM",
+  "mirrors": [
+    "https://example.invalid/releases/aircraft.zip"
+  ],
+  "compatibility": {
+    "engine": "기여자가 기입",
+    "version": "미확인"
+  },
+  "license": {
+    "spdx": "NOASSERTION",
+    "redistribution_verified": false
+  },
+  "metadata_license": "MIT",
+  "attribution": [
+    {
+      "creator": "FunnyBuild example metadata",
+      "source": "../README.md",
+      "license": "MIT",
+      "scope": "예시 메타데이터만"
+    }
+  ],
+  "role": "ai_only",
+  "hasCockpit": false,
+  "formats": [
+    "glb",
+    "fbx"
+  ]
+}
