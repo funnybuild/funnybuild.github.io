@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "description": "Fictional example catalog only. No downloadable asset packs.",
+  "packs": [
+    {
+      "id": "sample-coastal-island",
+      "type": "map",
+      "title": "가상 해안 섬",
+      "summary": "가상의 섬과 해안 경관을 주제로 한 지도 팩 등록 예시입니다. 실제 좌표·시설 자료는 포함하지 않습니다.",
+      "version": "0.1.0-example",
+      "status": "example",
+      "tags": [
+        "가상 지도",
+        "해안",
+        "경관"
+      ],
+      "asset_license": "미정 · 파일 없음",
+      "attribution": "FunnyBuild example metadata",
+      "manifest": "schemas/map_manifest.example.json",
+      "download": null
+    },
+    {
+      "id": "sample-alpine-valley",
+      "type": "map",
+      "title": "가상 산악 계곡",
+      "summary": "가상 산악 경관 팩의 이름, 설명, 버전과 출처 기록 방식을 보여주는 예시입니다.",
+      "version": "0.1.0-example",
+      "status": "example",
+      "tags": [
+        "가상 지도",
+        "산악",
+        "경관"
+      ],
+      "asset_license": "미정 · 파일 없음",
+      "attribution": "FunnyBuild example metadata",
+      "manifest": "schemas/map_manifest.example.json",
+      "download": null
+    },
+    {
+      "id": "sample-light-civil-aircraft",
+      "type": "aircraft",
+      "title": "민간 경항공기",
+      "summary": "민간 항공기 외관 에셋의 등록 정보, 파일 형식과 출처를 표현하는 예시입니다.",
+      "version": "0.1.0-example",
+      "status": "example",
+      "tags": [
+        "민간",
+        "경항공기",
+        "외관"
+      ],
+      "asset_license": "미정 · 파일 없음",
+      "attribution": "FunnyBuild example metadata",
+      "manifest": "schemas/aircraft_manifest.example.json",
+      "download": null
+    }
+  ]
+}
