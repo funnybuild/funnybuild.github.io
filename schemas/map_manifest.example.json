@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "example-fictional-scenery",
+  "type": "map",
+  "title": "가상 경관 맵 등록 예시",
+  "version": "0.1.0-example",
+  "status": "example",
+  "description": "가상 경관 레코드이며 실제 맵 파일, 좌표, 시설 또는 다운로드를 포함하지 않습니다.",
+  "compatibility": {
+    "engine": null,
+    "version": null
+  },
+  "files": [],
+  "download": null,
+  "license": {
+    "spdx": "NOASSERTION",
+    "scope": "asset files (none supplied)",
+    "redistribution_verified": false
+  },
+  "metadata_license": "MIT",
+  "attribution": [
+    {
+      "creator": "FunnyBuild example metadata",
+      "source": "../README.md",
+      "license": "MIT",
+      "scope": "example metadata only"
+    }
+  ]
+}
