@@ -1,0 +1,45 @@
+name: Deploy static portal to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Validate and stage site
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m json.tool packs.json > /dev/null
+          python3 -m json.tool schemas/map_manifest.example.json > /dev/null
+          python3 -m json.tool schemas/aircraft_manifest.example.json > /dev/null
+          mkdir -p _site/schemas
+          cp index.html packs.json README.md LICENSE _site/
+          cp schemas/*.json _site/schemas/
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
