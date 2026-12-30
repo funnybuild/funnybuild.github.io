@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "example-civil-static-aircraft",
+  "type": "aircraft",
+  "title": "민간 정적 항공기 에셋 등록 예시",
+  "version": "0.1.0-example",
+  "status": "example",
+  "description": "민간 항공기 외관 에셋용 예시 메타데이터입니다. 실제 모델 또는 작동 로직을 포함하지 않습니다.",
+  "compatibility": {
+    "engine": null,
+    "version": null
+  },
+  "formats": [
+    "glb",
+    "fbx"
+  ],
+  "files": [],
+  "download": null,
+  "license": {
+    "spdx": "NOASSERTION",
+    "scope": "asset files (none supplied)",
+    "redistribution_verified": false
+  },
+  "metadata_license": "MIT",
+  "attribution": [
+    {
+      "creator": "FunnyBuild example metadata",
+      "source": "../README.md",
+      "license": "MIT",
+      "scope": "example metadata only"
+    }
+  ]
+}
