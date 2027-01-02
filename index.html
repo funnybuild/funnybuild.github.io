@@ -35,10 +35,19 @@ select,textarea{font:inherit;background:#071c2d;color:var(--text);border:1px sol
 #shot-name{flex:1;text-align:center;word-break:keep-all}
 #shot-view button{cursor:pointer;font:inherit;background:#15394b;color:var(--mint);border-radius:8px;border:1px solid #41657b;padding:8px 12px}
 @media(max-width:680px){.shots{grid-template-columns:1fr;gap:14px;margin-bottom:32px}#shot-name{font-size:.8rem}#shot-view button{padding:9px}}
+#videos{scroll-margin-top:125px;padding-bottom:0}
+.films{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.films a{color:var(--text);border:1px solid var(--border);background:#102b3d;border-radius:14px;padding:20px;display:grid;align-content:start;gap:10px;word-break:keep-all}
+.films small{color:var(--mint);font-weight:700}
+.films strong{font-size:1.13rem}
+.films a:hover,.films a:focus-visible{border-color:var(--mint)}
+.watch{background:#b91c28;color:#fff;margin-right:10px}
+a.watch:hover,a.watch:focus-visible{background:#991520;color:#fff}
+@media(max-width:760px){.films{grid-template-columns:1fr}.films a{padding:15px;gap:5px}}
 </style></head>
 <body>
 <a class="skip" href="#catalog">카탈로그로 건너뛰기</a>
-<header><div class="wrap topbar"><a class="brand" href="./"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 12h5l5-9 2 1-1 8 8 5-1 2-7-2-1 5-2-1-2-6-6-1z"/></svg><span>FUNNYBUILD<small>FLIGHT SIMULATION HUB</small></span></a><nav class="nav" aria-label="주 메뉴"><a href="#download">게임 다운로드</a><a href="#screens">게임 화면</a><a href="#catalog">팩</a><a href="#tools">개발 도구</a><a href="#contribute">기여 안내</a></nav></div></header>
+<header><div class="wrap topbar"><a class="brand" href="./"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 12h5l5-9 2 1-1 8 8 5-1 2-7-2-1 5-2-1-2-6-6-1z"/></svg><span>FUNNYBUILD<small>FLIGHT SIMULATION HUB</small></span></a><nav class="nav" aria-label="주 메뉴"><a href="#download">게임 다운로드</a><a href="#videos">유튜브 영상</a><a href="#screens">게임 화면</a><a href="#catalog">팩</a><a href="#tools">개발 도구</a><a href="#contribute">기여 안내</a></nav></div></header>
 <main>
 <section class="hero" id="download"><div class="wrap hero-layout">
 <div><span class="pill">KF-21 · WINDOWS PC</span>
@@ -46,11 +55,18 @@ select,textarea{font:inherit;background:#071c2d;color:var(--text);border:1px sol
 <p class="lead">갑판에서 엔진을 점화하고 구름 사이를 지나 독도 상공에서 편대 비행을 펼쳐 보세요.</p>
 <div class="game-status"><strong>게임 다운로드 준비 중</strong>
 <p>현재 공개된 Windows 실행 파일은 없습니다. 배포가 시작되면 이곳에서 받을 수 있습니다.</p></div>
-<a class="primary" href="#screens">게임 화면 15장 보기 ↓</a>
+<a class="primary watch" href="https://youtu.be/3CInvXc2inE" target="_blank" rel="noopener noreferrer">▶ YouTube에서 3차 수정본 보기 ↗</a><a class="primary" href="#screens">게임 화면 15장 보기 ↓</a>
 </div>
 <div class="flight-cover"><div class="flight-shot" role="img" aria-label="바다 위를 선회하는 KF-21의 날개 응축"></div>
 <p class="hero-note">개발 중인 게임 화면 · 3차 영상 수정본</p></div>
 </div></section>
+<section class="section" id="videos" aria-labelledby="films-title"><div class="wrap">
+<span class="eyebrow">FS WAR · YOUTUBE</span><h2 id="films-title">KF-21 비행 영상</h2>
+<div class="films">
+<a href="https://youtu.be/4gTLXWtBiNs" target="_blank" rel="noopener noreferrer"><small>▶ 1차 티저 · 30초 ↗</small><strong>보라매의 첫 출격</strong>항모 사출부터 서울 도심 비행, 미사일 발사까지 짧게 만나보세요.</a>
+<a href="https://youtu.be/p7-vvfRtxzU" target="_blank" rel="noopener noreferrer"><small>▶ 2차 게임플레이 · 5분 ↗</small><strong>부산과 서울을 지나 독도로</strong>격납고에서 기체와 무장을 고르고 독도 상공에서 교전한 뒤 귀환합니다.</a>
+<a href="https://youtu.be/3CInvXc2inE" target="_blank" rel="noopener noreferrer"><small>▶ 3차 수정본 · 5분 1초 ↗</small><strong>항모 출격과 독도 편대비행</strong>엔진 점화와 소닉붐, KF-21 세 대의 편대비행과 플레어 회피를 담았습니다.</a>
+</div></div></section>
 <section class="section" id="screens"><div class="wrap">
 <span class="eyebrow">IN GAME</span><h2>서울과 부산의 하늘에서</h2>
 <p>사진을 누르면 큰 화면으로 한 장씩 넘겨 볼 수 있습니다.</p>
