@@ -42,3 +42,16 @@ Settings → Pages → Source를 GitHub Actions로 설정하고 main 브랜치�
 ## 라이선스
 
 포털 코드와 자체 예시 메타데이터에 MIT를 적용합니다. 프로젝트 목표는 비상업 지향이나 MIT 자체가 상업적 이용을 금지하지 않습니다. 에셋은 각각의 라이선스 및 재배포 권한에 따릅니다. `NOASSERTION`은 확정되지 않은 라이선스이며 배포 승인으로 해석하지 않습니다.
+
+## KF-21 공개 협업 패키지 v1
+
+포크 후 Node 22 이상과 Git으로 시작하세요. 이 패키지는 UE 없이 실행할 수 있는 합성 예제와 검증 도구를 제공합니다. 게임 본체, 제한 지도, 상용 모델은 제외합니다. 기존 [MIT 라이선스](LICENSE)는 저장소 코드 및 자체 예제에 적용됩니다. 외부 팩은 개별 조건을 확인하세요.
+
+    git switch -c feat/map-bridge
+    node --test tests/public.test.mjs
+    node scripts/sanitize_public_check.mjs
+    node scripts/validate_repo.mjs
+
+[기여 절차](CONTRIBUTING.md) · [구조도](docs/architecture/README.md) · [에셋 제작](docs/assets-pipeline.md)
+
+schemas → starter-kit → packs.json → 포털 순으로 팩을 연결합니다. starter-kit/public의 장면·피드백 모듈은 tests에서, 로컬 출격 기록은 scripts에서 검증합니다. 720p 목표는 4.7 ms대, 상한은 5.5 ms, 허용 드리프트는 +0.35 ms입니다.

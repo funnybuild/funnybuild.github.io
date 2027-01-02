@@ -68,7 +68,7 @@ const required = [
   'starter-kit/map_pack_template/manifest.json','starter-kit/aircraft_pack_template/manifest.json',
   'schemas/packs.schema.json','schemas/map_manifest.schema.json','schemas/aircraft_manifest.schema.json',
   'schemas/map_manifest.example.json','schemas/aircraft_manifest.example.json',
-  '.github/workflows/validate.yml','.github/workflows/deploy.yml','.github/pull_request_template.md',
+  '.github/workflows/validate.yml','.github/workflows/deploy.yml','.github/PULL_REQUEST_TEMPLATE.md',
 ];
 for (const file of required) {
   try { if (!fs.statSync(path.join(root, file)).isFile()) fail(file, 'not a regular file'); }
