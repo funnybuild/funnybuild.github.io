@@ -21,6 +21,20 @@ select,textarea{font:inherit;background:#071c2d;color:var(--text);border:1px sol
 .game-status strong{font-size:1.14rem}.game-status p{margin:4px 0;color:var(--muted);word-break:keep-all}
 @media(min-width:901px){.hero-layout{grid-template-columns:1fr 1.18fr}.hero h1{font-size:clamp(40px,4vw,60px)}}
 @media(max-width:900px){.hero-layout{grid-template-columns:1fr}.flight-cover{margin-top:16px}.topbar{height:auto;flex-wrap:wrap;padding-block:12px}}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:24px 0 52px}
+.shot{display:block;border-radius:14px;background:#102b3d;overflow:hidden;border:1px solid var(--border)}
+.shot:hover,.shot:focus-visible{border-color:var(--mint)}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.shot span{display:flex;justify-content:space-between;color:var(--text);padding:12px 16px;font-weight:700}
+.shot b{color:var(--mint)}
+#dew{scroll-margin-top:120px}
+#shot-view{margin:auto;background:#0b2132;color:white;border:1px solid #41657b;padding:0;width:min(96vw,1480px);border-radius:12px}
+#shot-view::backdrop{background:#020910ed}
+#shot-view img{display:block;width:100%;max-height:75dvh;object-fit:contain}
+#shot-view div{display:flex;align-items:center;gap:8px;padding:10px}
+#shot-name{flex:1;text-align:center;word-break:keep-all}
+#shot-view button{cursor:pointer;font:inherit;background:#15394b;color:var(--mint);border-radius:8px;border:1px solid #41657b;padding:8px 12px}
+@media(max-width:680px){.shots{grid-template-columns:1fr;gap:14px;margin-bottom:32px}#shot-name{font-size:.8rem}#shot-view button{padding:9px}}
 </style></head>
 <body>
 <a class="skip" href="#catalog">카탈로그로 건너뛰기</a>
@@ -32,14 +46,48 @@ select,textarea{font:inherit;background:#071c2d;color:var(--text);border:1px sol
 <p class="lead">갑판에서 엔진을 점화하고 구름 사이를 지나 독도 상공에서 편대 비행을 펼쳐 보세요.</p>
 <div class="game-status"><strong>게임 다운로드 준비 중</strong>
 <p>현재 공개된 Windows 실행 파일은 없습니다. 배포가 시작되면 이곳에서 받을 수 있습니다.</p></div>
-<a class="primary" href="#screens">게임 화면 9장 보기 ↓</a>
+<a class="primary" href="#screens">게임 화면 15장 보기 ↓</a>
 </div>
 <div class="flight-cover"><div class="flight-shot" role="img" aria-label="바다 위를 선회하는 KF-21의 날개 응축"></div>
 <p class="hero-note">개발 중인 게임 화면 · 3차 영상 수정본</p></div>
 </div></section>
 <section class="section" id="screens"><div class="wrap">
-<span class="eyebrow">IN GAME</span><h2>항모 출격부터 독도 편대까지</h2>
-<p>사진을 누르면 아홉 장면을 원본 크기로 볼 수 있습니다.</p>
+<span class="eyebrow">IN GAME</span><h2>서울과 부산의 하늘에서</h2>
+<p>사진을 누르면 큰 화면으로 한 장씩 넘겨 볼 수 있습니다.</p>
+<div class="shots"><a class="shot" href="./s1_lotte.jpg"><img loading="lazy" src="./s1_lotte.jpg" alt="서울 · 롯데월드타워" width="1920" height="1080"><span>서울 · 롯데월드타워 <b aria-hidden="true">↗</b></span></a>
+<a class="shot" href="./s3_gyeongbok.jpg"><img loading="lazy" src="./s3_gyeongbok.jpg" alt="서울 · 광화문과 경복궁" width="1920" height="1080"><span>서울 · 광화문과 경복궁 <b aria-hidden="true">↗</b></span></a>
+<a class="shot" href="./b4_gwangan.jpg"><img loading="lazy" src="./b4_gwangan.jpg" alt="부산 · 광안대교" width="1920" height="1080"><span>부산 · 광안대교 <b aria-hidden="true">↗</b></span></a>
+<a class="shot" href="./b5_marinecity.jpg"><img loading="lazy" src="./b5_marinecity.jpg" alt="부산 · 마린시티" width="1920" height="1080"><span>부산 · 마린시티 <b aria-hidden="true">↗</b></span></a></div>
+<h2 id="dew">조종석에서 본 이슬</h2>
+<p>캐노피에 동그랗게 맺힌 물방울이 기류를 따라 길게 흘러가는 모습을 비교해 보세요.</p>
+<div class="shots"><a class="shot" href="./dew_round.jpg"><img loading="lazy" src="./dew_round.jpg" alt="캐노피에 맺힌 이슬" width="1920" height="1080"><span>캐노피에 맺힌 이슬 <b aria-hidden="true">↗</b></span></a>
+<a class="shot" href="./dew_flow.jpg"><img loading="lazy" src="./dew_flow.jpg" alt="기류를 따라 흐르는 물방울" width="1920" height="1080"><span>기류를 따라 흐르는 물방울 <b aria-hidden="true">↗</b></span></a></div>
+<dialog id="shot-view" aria-labelledby="shot-name">
+<img alt=""><div><button type="button" aria-label="이전 사진">←</button><span id="shot-name" aria-live="polite"></span><button type="button" aria-label="다음 사진">→</button><button type="button">닫기</button></div>
+</dialog>
+<script>
+(()=>{
+ const list=[...document.querySelectorAll('.shots .shot')], box=document.getElementById('shot-view');
+ if(!box.showModal)return;
+ const photo=box.querySelector('img'), [prev,next,close]=box.querySelectorAll('button');
+ let index=0;
+ function show(i){
+  index=(i+list.length)%list.length;
+  photo.src=list[index].href;
+  photo.alt=list[index].querySelector('img').alt;
+  document.getElementById('shot-name').textContent=(index+1)+' / '+list.length+' · '+photo.alt;
+ }
+ list.forEach((link,i)=>link.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();show(i);box.showModal();close.focus();
+ }));
+ prev.onclick=()=>show(index-1);next.onclick=()=>show(index+1);close.onclick=()=>box.close();
+ box.onkeydown=e=>{if(e.key==='ArrowLeft')prev.click();if(e.key==='ArrowRight')next.click()};
+ box.onclick=e=>{if(e.target===box)box.close()};
+})();
+</script>
+<h2>항모 출격부터 독도 편대까지</h2>
+<p>3차 영상의 주요 장면 9컷을 한눈에 살펴보세요.</p>
 <a href="./kf21-preview.png"><img src="./kf21-preview.png" width="1932" height="1092" alt="엔진 점화, 노즐과 후기연소, 구름, 날개 응축, 소닉 원뿔, 소닉붐, 독도 편대, 미사일 연기, 플레어" style="display:block;width:100%;height:auto;border-radius:16px"></a>
 <p>개발에 참여하시려면 <a href="./CONTRIBUTING.md">기여 안내</a>를 확인하세요. 아래 팩 카탈로그는 개발용 예시입니다.</p>
 </div></section>

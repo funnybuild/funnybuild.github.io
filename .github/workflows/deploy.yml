@@ -32,6 +32,18 @@ jobs:
           mkdir -p _site
           curl -fsSL --retry 3 https://github.com/funnybuild/funnybuild.github.io/releases/download/preview-media-v1/kf21-preview.png -o _site/kf21-preview.png
           echo "4f05fab8e83c567fc350df1032832470d1db07e5365db9291f7d423ac3fb7c73  _site/kf21-preview.png" | sha256sum -c -
+          curl -fsSL --retry 3 https://github.com/funnybuild/funnybuild.github.io/releases/download/preview-media-v2/s1_lotte.jpg -o _site/s1_lotte.jpg
+          echo '190953262e7b0d5dce75139cad8e898ed4c19a85e70959a3ea2f0a017f2a4264  _site/s1_lotte.jpg' | sha256sum -c -
+          curl -fsSL --retry 3 https://github.com/funnybuild/funnybuild.github.io/releases/download/preview-media-v2/s3_gyeongbok.jpg -o _site/s3_gyeongbok.jpg
+          echo '813551aca4ebb8bccd24d896e630b189a44f283bc92328991ea9412aedba7ea7  _site/s3_gyeongbok.jpg' | sha256sum -c -
+          curl -fsSL --retry 3 https://github.com/funnybuild/funnybuild.github.io/releases/download/preview-media-v2/b4_gwangan.jpg -o _site/b4_gwangan.jpg
+          echo 'dffd24c40743d04373776f2942a3e01bbf1a5c17ff1bb2b6ed9a593b1ae83408  _site/b4_gwangan.jpg' | sha256sum -c -
+          curl -fsSL --retry 3 https://github.com/funnybuild/funnybuild.github.io/releases/download/preview-media-v2/b5_marinecity.jpg -o _site/b5_marinecity.jpg
+          echo '19fbb0e851af8828d91c438a9a629b98524a95c5b0ab5de2a5d714c1a5736c51  _site/b5_marinecity.jpg' | sha256sum -c -
+          curl -fsSL --retry 3 https://github.com/funnybuild/funnybuild.github.io/releases/download/preview-media-v2/dew_round.jpg -o _site/dew_round.jpg
+          echo 'ba9e847698f43f227b21ee802312098cbd89ddf20eafc0a175aa85e805f85fd9  _site/dew_round.jpg' | sha256sum -c -
+          curl -fsSL --retry 3 https://github.com/funnybuild/funnybuild.github.io/releases/download/preview-media-v2/dew_flow.jpg -o _site/dew_flow.jpg
+          echo '4336ecd4a6fa69c31005ae5b674312f34589610a1e26bdcb5652aae4b4293d58  _site/dew_flow.jpg' | sha256sum -c -
           cp index.html packs.json README.md CONTRIBUTING.md CODE_OF_CONDUCT.md LICENSE _site/
           cp -R schemas starter-kit scripts docs _site/
           if [ -d manifests ]; then cp -R manifests _site/; fi
