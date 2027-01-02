@@ -52,7 +52,7 @@ Settings → Pages → Source를 GitHub Actions로 설정하고 main 브랜치�
     node scripts/sanitize_public_check.mjs
     node scripts/validate_repo.mjs
 
-[기여 절차](CONTRIBUTING.md) · [구조도](docs/architecture/README.md) · [에셋 제작](docs/assets-pipeline.md) · [행동 규칙](CODE_OF_CONDUCT.md) · [서울 상공 회랑 설계안](docs/seoul-aerial-pipeline.md)
+[기여 절차](CONTRIBUTING.md) · [구조도](docs/architecture/README.md) · [에셋 제작](docs/assets-pipeline.md) · [행동 규칙](CODE_OF_CONDUCT.md) · [서울 상공 회랑 설계안](docs/seoul-aerial-pipeline.md) · [조작표](docs/controls.md) · [v1.1 릴리스 노트](docs/release-v1.1.md)
 
 | 바꾸고 싶은 것 | 볼 파일 |
 |---|---|

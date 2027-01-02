@@ -5,7 +5,7 @@ starter-kit/public/world.mjs 의 scene(zone, speedMps, buildings)은 매번 독�
 - 독도는 단일 앵커, 동쪽 함대, 해상 전용 레이어만 사용한다. 시작 240초 후 480초 동안 밝아진다. 수평선 디더와 노출·글레어 상한은 dawn 결과를 재질에 전달한다. 구름은 근거리 지터와 누적 가중치를 조정하고 farLayerStartM 이후 원거리 레이어로 교체한다.
 - 부산은 가상 항만과 회랑으로 분리한다. [제작 절차](../assets-pipeline.md)를 참고한다.
 - feedback.mjs는 항공기와 함정의 피격 효과를 구분한다. SA를 꺼도 MFD는 유지한다. P1 미사일과 실속, P2 연료, P3 착륙 장치 순으로 한 번에 하나만 선택한다. groundRoll은 지상에서만 출력하고, mix는 전투 이벤트가 있을 때 지상 진동을 줄이며 합의 상한을 지킨다. 두 채널의 세기는 따로 정한다.
-- controls.mjs는 무장 모드, 패드 입력, NVG의 규칙이다. release가 마지막 관문이며 무장과 표적의 도메인이 다르면 P3 거부음과 짧은 진동만 돌려준다. HUD, MFD, SA는 view 하나에서 같은 목록을 받는다. padReader는 짧게와 길게를 나누고 두 단추의 동시 입력을 버린다. 단추 배치는 [조작표](../controls.md)에 있다. nightVision은 꺼져 있으면 입력을 그대로 돌려주며, HUD와 시현기는 그 뒤에 그린다.
+- controls.mjs는 무장 모드, 패드 입력, NVG의 규칙이다. release가 마지막 관문이며 무장과 표적의 도메인이 다르면 P2 거부음과 짧은 진동만 돌려준다. HUD, MFD, SA는 view 하나에서 같은 모드와 목록을 받고, 지금 모드로 싸울 수 없는 적은 흐리게 둔다. padReader는 짧게와 길게를 나누고 두 단추의 동시 입력을 버린다. 단추 배치는 [조작표](../controls.md)에 있다. nightVision은 꺼져 있으면 입력을 그대로 돌려주며, HUD와 시현기는 그 뒤에 그린다.
 - 서울–인천 상공 회랑은 아직 설계 단계다. [설계안](../seoul-aerial-pipeline.md)과 `scripts/check_seoul_gis.mjs`를 먼저 본다.
 
 수치와 좌표는 합성 예제다. UE 바인딩이나 실측 최적값으로 간주하지 않는다. 출격 검사는 접지 표본이 하나 이상 있는 무제한 720p 기록을 사용한다. CombatAO는 delta_status=loaded, fallback=false, 접지 12.8 m ±0.25 m를 확인한다. 드리프트는 기준보다 느려진 방향만 적용한다.
