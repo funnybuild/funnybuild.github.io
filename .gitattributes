@@ -1,0 +1,6 @@
+* text=auto eol=lf
+.github/** export-ignore
+*.log export-ignore
+*.tif* export-ignore
+*.xml export-ignore
+incoming/** export-ignore

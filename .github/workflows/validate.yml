@@ -12,7 +12,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node scripts/sanitize_public_check.mjs
+      - run: node --test tests/*.test.mjs
       - run: node scripts/validate_repo.mjs
