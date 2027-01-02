@@ -30,6 +30,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site
+          curl -fsSL --retry 3 https://github.com/funnybuild/funnybuild.github.io/releases/download/preview-media-v1/kf21-preview.png -o _site/kf21-preview.png
+          echo "4f05fab8e83c567fc350df1032832470d1db07e5365db9291f7d423ac3fb7c73  _site/kf21-preview.png" | sha256sum -c -
           cp index.html packs.json README.md CONTRIBUTING.md CODE_OF_CONDUCT.md LICENSE _site/
           cp -R schemas starter-kit scripts docs _site/
           if [ -d manifests ]; then cp -R manifests _site/; fi
